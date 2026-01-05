@@ -19,11 +19,11 @@ def data_consolidation():
     for i in range(1, 6):
         x_train = np.append(x_train, unpickle(f'cifar-10-batches-py/data_batch_{i}')[b'data'])
         t_train = np.append(t_train, unpickle(f'cifar-10-batches-py/data_batch_{i}')[b'labels'])
-    x_train = np.array(x_train.reshape(50000, 3072), dtype=np.uint8)
-    t_train = np.array(t_train, dtype=np.uint8)
+    x_train = x_train.reshape(50000, 3072)
+    t_train = np.array(t_train)
     x_test = np.append(x_test, unpickle(f'cifar-10-batches-py/test_batch')[b'data'])
-    x_test = np.array(x_test.reshape(10000, 3072), dtype=np.uint8)
-    t_test = np.array(np.append(t_test, unpickle(f'cifar-10-batches-py/test_batch')[b'labels']), dtype=np.uint8)
+    x_test = x_test.reshape(10000, 3072)
+    t_test = np.append(t_test, unpickle(f'cifar-10-batches-py/test_batch')[b'labels'])
     return x_train, t_train, x_test, t_test
 
 if __name__ == "__main__":
